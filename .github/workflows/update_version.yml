@@ -40,19 +40,13 @@ jobs:
           echo "GH_TOKEN=${{ steps.app-token.outputs.token }}" >> "$GITHUB_ENV"
           echo "GITHUB_TOKEN=${{ steps.app-token.outputs.token }}" >> "$GITHUB_ENV"
 
-      - name: Install package dependencies
-        run: sudo apt-get update && sudo apt install libcurl4-openssl-dev libssl-dev python3-testresources
-
-      - name: Clone tools branch
-        run: git clone -b v0.8.41 --depth=1 https://github.com/citusdata/tools.git tools
+      - name: Setup tools
+        uses: ./.github/actions/setup-tools
 
       - name: Set git name and email
         run: |
           git config --global user.email "${{ github.event.inputs.microsoft_email }}" && \
           git config --global user.name "${{ github.event.inputs.name }}"
-
-      - name: Install python requirements
-        run: export PYTHONPATH="$(pwd)/tools" && python -m pip install -r tools/packaging_automation/requirements.txt
 
       - name: Update docker files
         run: |
