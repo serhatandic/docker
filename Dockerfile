@@ -41,3 +41,4 @@ RUN chmod +x /wait-for-manager.sh \
 # https://github.com/docker-library/postgres/blob/33bccfcaddd0679f55ee1028c012d26cd196537d/12/docker-entrypoint.sh#L303
 
 HEALTHCHECK --interval=4s --start-period=6s CMD ./pg_healthcheck
+# hand edit test for scenario 22
