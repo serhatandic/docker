@@ -1,7 +1,7 @@
 # This file is auto generated from it's template,
 # see citusdata/tools/packaging_automation/templates/docker/postgres/postgres.tmpl.dockerfile.
 FROM postgres:19.0
-ARG VERSION=15.0.0
+ARG VERSION=15.0.1
 LABEL maintainer="Citus Data https://citusdata.com" \
       org.label-schema.name="Citus" \
       org.label-schema.description="Scalable PostgreSQL for multi-tenant and real-time workloads" \
@@ -11,7 +11,7 @@ LABEL maintainer="Citus Data https://citusdata.com" \
       org.label-schema.version=${VERSION} \
       org.label-schema.schema-version="1.0"
 
-ENV CITUS_VERSION=${VERSION}.citus-3
+ENV CITUS_VERSION=${VERSION}.citus-1
 
 # install Citus
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
