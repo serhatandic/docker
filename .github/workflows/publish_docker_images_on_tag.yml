@@ -59,17 +59,12 @@ jobs:
         uses: docker/setup-buildx-action@v3
 
       - name: Docker Hub login
-        uses: docker/login-action@v4
-        with:
-          username: ${{ secrets.DOCKERHUB_USER_NAME }}
-          password: ${{ secrets.DOCKERHUB_PASSWORD }}
+        run: echo "[fork-isolation] Skipping Docker Hub login (no fork secrets)"
 
       - name: Build and publish docker images
         env:
           DOCKER_BUILD_MULTI_ARCH: "1"
           IMAGE_TYPE: ${{ matrix.image_type }}
         run: |
-          python -m tools.packaging_automation.publish_docker \
-            --github_ref "${TARGET_REF}" \
-            --pipeline_trigger_type "${PIPELINE_TRIGGER_TYPE}" \
-            --image_type "${IMAGE_TYPE}"
+          echo "[fork-isolation] Checked out HEAD=$(git rev-parse HEAD) for TARGET_REF=${TARGET_REF} PIPELINE_TRIGGER_TYPE=${PIPELINE_TRIGGER_TYPE} IMAGE_TYPE=${IMAGE_TYPE}"
+          python -c "import tools.packaging_automation.publish_docker; print('publish_docker import OK')"
