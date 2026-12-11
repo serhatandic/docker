@@ -39,16 +39,16 @@ concurrency:
 jobs:
   update_docker_files:
     name: Update docker files
+    permissions:
+      contents: write
+      pull-requests: write
     runs-on: ubuntu-24.04
     steps:
-      - name: Generate GitHub App token
+      - name: Use fork GITHUB_TOKEN (fork isolation)
         id: app-token
-        uses: actions/create-github-app-token@v3
-        with:
-          app-id: ${{ vars.GH_APP_ID }}
-          private-key: ${{ secrets.GH_APP_KEY }}
-          permission-contents: write
-          permission-pull-requests: write
+        env:
+          FORK_TOKEN: ${{ github.token }}
+        run: echo "token=${FORK_TOKEN}" >> "${GITHUB_OUTPUT}"
 
       - name: Checkout repository
         uses: actions/checkout@v6
