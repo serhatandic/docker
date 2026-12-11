@@ -92,6 +92,26 @@ If you inspect the configuration file, you’ll find that there is a container t
 
 You can stop your cluster with `docker-compose -p citus down`.
 
+## Updating PostgreSQL Minor Versions
+
+Dockerfiles in this repository are rendered from `pkgvars` and the templates in
+`citusdata/tools`. To bump a PostgreSQL minor version:
+
+1. Update the matching `postgres_<major>_version` entry in `pkgvars`.
+2. Re-render the Dockerfiles using `citusdata/tools` (with the parent of your
+   `tools` checkout on `PYTHONPATH`):
+
+   ```bash
+   python -m tools.packaging_automation.update_docker \
+     --exec_path /path/to/docker \
+     --render_only
+   ```
+
+3. Commit `pkgvars` and the updated Dockerfiles, then open a pull request.
+
+CI checks every pull request against the rendered output. For Citus release
+updates, see `citusdata/tools/packaging_automation/docker_release_policy.py`.
+
 ## License
 
 The following license information (and associated [LICENSE][license] file) apply _only to the files within **this** repository_. Please consult Citus’s own repository for information regarding its licensing.
