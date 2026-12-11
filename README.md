@@ -129,3 +129,5 @@ Unless required by applicable law or agreed to in writing, software distributed 
 [docker-postgres]: https://hub.docker.com/_/postgres/
 [compose-config]: docker-compose.yml
 [workerlist-gen]: https://github.com/citusdata/workerlist-gen
+
+<!-- E2E scenario 22 clean PR check -->
