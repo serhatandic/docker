@@ -11,7 +11,7 @@ LABEL maintainer="Citus Data https://citusdata.com" \
       org.label-schema.version=${VERSION} \
       org.label-schema.schema-version="1.0"
 
-ENV CITUS_VERSION=${VERSION}.citus-2
+ENV CITUS_VERSION=${VERSION}.citus-3
 
 # install Citus
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
